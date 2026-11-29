@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://swudon.github.io/nibuichi/">
 <meta property="og:title" content="二分の一の人生 ― 1/2を、14回。">
-<meta property="og:description" content="すべての選択は50%。あなたは何回、勝ち続けられるか。">
-<meta property="og:image" content="https://（公開URL）/ogp.png">
+<meta property="og:description" content="すべての選択は50%。あなたは何回連続で当てられる？">
+<meta property="og:image" content="https://swudon.github.io/nibuichi/ogp.png">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="二分の一の人生 ― 1/2を、14回。">
+<meta name="twitter:description" content="すべての選択は50%。あなたは何回連続で当てられる？">
+<meta name="twitter:image" content="https://ユーザー名.github.io/リポジトリ名/ogp.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d1030">
@@ -98,6 +104,24 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rbtn{display:block;width:100%;padding:16px;border:none;border-radius:14px;font-size:16px;font-weight:900;margin-top:10px;font-family:inherit}
 #share{background:#000;color:#fff;border:2px solid #fff}
 #home{background:linear-gradient(#ffe066,#ffb300);color:#3a2500}
+
+/* 章タイトルを必ず1行にする */
+#hudChap{
+  white-space:nowrap;           /* 折り返し禁止 */
+  overflow:hidden;
+  text-overflow:clip;
+  font-size:clamp(10px,3.4vw,15px); /* 画面幅に合わせて自動縮小 */
+  letter-spacing:-0.03em;
+  min-width:0;
+  flex-shrink:1;
+}
+/* ステージ番号の幅を一定にする（数字の幅をそろえる） */
+#hudStage{
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  flex-shrink:0;
+}
+
 </style>
 </head>
 <body>
@@ -1739,6 +1763,7 @@ document.addEventListener('dblclick',e=>e.preventDefault());
        3. それも同じなら同順位（先に登録した人を上に表示）
 ========================================================= */
 const RANK_API = 'https://script.google.com/macros/s/AKfycby9K53Odp5eJZepp7m4_3digrz78pkkdHMnX3eoAwwUSP2YJqu2IGc5kk3JrQLovivo/exec';   // ★全員共通のランキングにする場合は、ここにGASのURLを入れる（空なら端末内に保存）
+const GAME_URL='https://swudon.github.io/nibuichi/'; 
 const RANK_KEY = 'half_rank', RANK_NAME_KEY = 'half_name', RANK_SHOW = 50;
 let rkDone = false, rkMyId = null, rkMyRank = 0, rkBusy = false;
 
@@ -1910,7 +1935,8 @@ $('share').onclick=()=>{
   const marks=results.map(r=>r.win?'⭕':'❌').join('');
   const rk=rkDone?`\n🏆 ランキング ${rkMyRank}位`:'';
   const text=`二分の一の人生 ― 1/2を、14回。\n\n最大連続当たり：${max}回（確率 1/${(2**max).toLocaleString()}）\n2番目の連続：${second}回\n称号：${rankOf(max)}${rk}\n\n${marks}\n\n#二分の一の人生`;
-  let url='https://twitter.com/intent/tweet?text='+encodeURIComponent(text);
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)
+  +'&url='+encodeURIComponent(GAME_URL),'_blank');
   if(location.protocol.startsWith('http'))url+='&url='+encodeURIComponent(location.href);
   window.open(url,'_blank');
 };
